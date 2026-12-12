@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-12-12, 05:45 p.m.
+-- Technique   left-join-distinct-aggregation
+-- Time        O(N log N)
+-- Space       O(N)
+-- Insight     The query aggregates distinct counts of hierarchical entities per company by performing left joins on the company code and grouping the results by company and founder.
+-- Interview   Before: "How do I count unique employees across multiple levels without inflating the total?" After: "Use LEFT JOINs to preserve all companies and apply COUNT(DISTINCT ...) to handle duplicate records. This approach runs in O(N log N) time due to the final sorting requirement."
+-- Pitfalls    (1) Using COUNT(*) instead of COUNT(DISTINCT ...) will return incorrect totals because the problem statement explicitly warns that tables may contain duplicate records.  (2) Sorting the company_code numerically instead of lexicographically violates the requirement to treat the code as a string.  (3) Using INNER JOIN instead of LEFT JOIN would incorrectly exclude companies that might have no employees or managers assigned.
 -- ──────────────────────────────────────────────────
 
 /*
